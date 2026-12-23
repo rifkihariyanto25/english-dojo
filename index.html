@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Dojo</title>
+  <meta name="theme-color" content="#0e5a64">
+  <!-- Manifest ditautkan oleh js/pwa.js hanya di http(s): di file:// Chrome menolak memuatnya (CORS) dan mencatat galat di Console. -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="description" content="Belajar bahasa Inggris untuk kerja developer: membaca, mendengar, menulis, dan berbicara.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230e5a64%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22%3EED%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/prefs.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+      <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/></symbol>
+      <symbol id="i-progress" viewBox="0 0 24 24"><path d="M4 20v-9M10 20V5M16 20v-7M21 20H3"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.8 3.8 5 5 5 10a5 5 0 0 1-10 0c0-2 .9-3.2 2-4 0 2 .8 3 2 3 0-3-1-5 1-9z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h14v16H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+      <symbol id="i-test" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-1 8 4-2 4 2-1-8"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">Lewati ke isi</a>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#/home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="var(--primary)"/><path d="M11 9h10v3h-7v3h6v3h-6v3h7v3H11z" fill="var(--on-primary)"/></svg><span class="brand-text">English Dojo</span></a>
+      <nav class="side-nav" aria-label="Menu utama">
+      <a class="nav-item" href="#/home" data-nav="home"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="nav-label">Beranda</span></a>
+      <a class="nav-item" href="#/cards" data-nav="cards"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cards"/></svg><span class="nav-label">Kartu</span></a>
+      <a class="nav-item" href="#/progress" data-nav="progress"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-progress"/></svg><span class="nav-label">Kemajuan</span></a>
+      <a class="nav-item" href="#/settings" data-nav="settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><span class="nav-label">Pengaturan</span></a>
+      </nav>
+      <div class="nav-spacer"></div>
+      <button type="button" class="nav-item nav-collapse" id="nav-collapse" aria-expanded="true" aria-label="Lipat menu samping"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg><span class="nav-label">Lipat menu</span></button>
+    </aside>
+    <div class="app-body">
+      <header class="topbar">
+        <a class="brand" href="#/home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="var(--primary)"/><path d="M11 9h10v3h-7v3h6v3h-6v3h7v3H11z" fill="var(--on-primary)"/></svg><span class="brand-text">English Dojo</span></a>
+        <div class="top-greet"><p class="top-hello" id="top-hello"></p><p class="top-date" id="top-date"></p></div>
+        <p class="top-date top-date-right" id="top-date-m"></p>
+      </header>
+      <div id="update-bar" class="update-bar" role="status" hidden></div>
+      <div id="notice" class="notice-area" aria-live="polite"></div>
+      <main id="main" tabindex="-1"></main>
+      <footer class="footer">
+        <a href="#/privacy">Privasi</a>
+        <a href="#/about">Tentang</a>
+      </footer>
+    </div>
+    <nav class="tabbar" aria-label="Menu bawah">
+    <a class="nav-item" href="#/home" data-nav="home"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="nav-label">Beranda</span></a>
+    <a class="nav-item" href="#/cards" data-nav="cards"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cards"/></svg><span class="nav-label">Kartu</span></a>
+    <a class="nav-item" href="#/progress" data-nav="progress"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-progress"/></svg><span class="nav-label">Kemajuan</span></a>
+    <a class="nav-item" href="#/settings" data-nav="settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><span class="nav-label">Pengaturan</span></a>
+    </nav>
+  </div>
+  <noscript><p class="noscript">Aplikasi ini membutuhkan JavaScript.</p></noscript>
+
+  <!-- Inti -->
+  <script src="js/core.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/content.js"></script>
+  <!-- Konten: tambahkan file unit baru di sini, setelah js/content.js -->
+  <script src="content/placement.js"></script>
+  <script src="content/unit1.js"></script>
+  <script src="content/unit2.js"></script>
+  <script src="content/unit3.js"></script>
+  <!-- Layanan -->
+  <script src="js/tts.js"></script>
+  <script src="js/leitner.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/speech.js"></script>
+  <!-- Jenis langkah -->
+  <script src="js/steps/basic.js"></script>
+  <script src="js/steps/vocab.js"></script>
+  <script src="js/steps/listen.js"></script>
+  <script src="js/steps/write.js"></script>
+  <script src="js/steps/speak.js"></script>
+  <!-- Layar -->
+  <script src="js/charts.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/placement.js"></script>
+  <script src="js/views/session.js"></script>
+  <script src="js/views/cards.js"></script>
+  <script src="js/views/assessment.js"></script>
+  <script src="js/views/progress.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/views/pages.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>
