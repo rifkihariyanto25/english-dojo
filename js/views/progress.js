@@ -74,7 +74,7 @@
         var tg = TARGETS.filter(function (x) { return x.skill === skill; });
         var d = h('div', { class: 'targets' }, h('h3', null, 'Sasaran B1 dan B2'));
         tg.forEach(function (x) { d.appendChild(h('p', null, h('strong', null, x.level + ': '), x.text)); });
-        d.appendChild(h('p', { class: 'small muted' }, 'Unit untuk level ini belum tersedia. Rumusan sasaran ditulis sendiri berdasarkan skala CEFR, bukan kutipan resmi.'));
+        d.appendChild(h('p', { class: 'small muted' }, 'Rumusan sasaran ditulis sendiri berdasarkan skala CEFR, bukan kutipan resmi.'));
         if (!any) sec.appendChild(h('p', { class: 'small muted' }, 'Belum ada can-do untuk keterampilan ini.'));
         sec.appendChild(d);
         el.appendChild(sec);

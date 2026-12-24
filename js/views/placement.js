@@ -111,7 +111,7 @@
         el.appendChild(h('h1', null, 'Hasil tes penempatan'));
         el.appendChild(h('p', { class: 'lead' }, 'Perkiraan level: ', h('strong', null, r.level ? level : 'A1 awal')));
         var expl = r.level === 'B1'
-          ? 'Tes ini hanya mengukur sampai B1. Unit yang tersedia saat ini A1 sampai A2, jadi pakai unit itu sebagai pengulangan cepat.'
+          ? 'Tes ini hanya mengukur sampai B1. Mulai dari unit B1, lalu lanjutkan ke unit B2.'
           : !r.level ? 'Kamu belum mencapai 70 persen di soal A1. Itu wajar. Mulai dari Unit 1 dan ikuti urutannya.'
           : 'Hasil ini perkiraan kasar dari ' + r.total + ' soal, bukan sertifikat.';
         el.appendChild(h('p', null, expl));

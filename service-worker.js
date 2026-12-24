@@ -6,8 +6,8 @@
  * Skrip itu menaikkan CACHE_VERSION dan memperbarui ASSETS_HASH; tools/check-pwa.js gagal bila lupa.
  */
 const CACHE_PREFIX = 'english-dojo-';
-const CACHE_VERSION = 'english-dojo-v3';
-const ASSETS_HASH = 'eaa835197955';
+const CACHE_VERSION = 'english-dojo-v5';
+const ASSETS_HASH = '9de93df4043b';
 
 const ASSETS = [
   './',
@@ -24,6 +24,8 @@ const ASSETS = [
   './content/unit1.js',
   './content/unit2.js',
   './content/unit3.js',
+  './content/unit4.js',
+  './content/unit5.js',
   './js/tts.js',
   './js/leitner.js',
   './js/ui.js',

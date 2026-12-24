@@ -44,8 +44,11 @@ Dokumen ini cukup untuk melanjutkan pekerjaan dari sesi baru. Kode sumber utama 
 - Tahap 3: alur sesi penuh dengan unit uji (baca, kartu baru, fokus bahasa: pilihan ganda, susun kata, isian; ulang kartu), sesi tercatat selesai, kartu baru masuk kotak 1, ulang kartu di layar Kartu menurunkan kartu salah ke kotak 1. 7 uji unit lolos.
 - Tahap 2: smoke di 360 dan 390 px (file:// dan http), alur tes penempatan (hasil A2 bila A1 dan A2 benar), lewati tes, data localStorage rusak tetap membuka beranda. Kontras semua lolos AA. Pemeriksaan antislop-ui pertama dijalankan (plugin terpasang), temuan dicatat di DECISIONS.md.
 
+## Unit B1 dan B2
+Ditambahkan Unit 4 (B1, laporan bug dan progres) dan Unit 5 (B2, keputusan teknis dengan klien), keduanya draf yang belum diperiksa pengajar. Alur `realContent` kini menjalankan 25 sesi dan 5 penilaian dengan 70 kartu.
+
 ## Langkah berikutnya
-Semua tahap selesai. Usulan berikutnya: (1) pemeriksaan konten oleh pengajar manusia, (2) uji manual TTS dan pengenalan suara di HP Android dan iPhone, (3) terjemahan penuh antarmuka untuk mode Inggris, (4) unit B1 (rapat dengan klien, laporan bug, dokumentasi teknis). `content/placement.js` masih stub 3 soal; diganti di tahap 7.
+Semua tahap selesai. Usulan berikutnya: (1) pemeriksaan konten oleh pengajar manusia, (2) uji manual TTS dan pengenalan suara di HP Android dan iPhone, (3) terjemahan penuh antarmuka untuk mode Inggris, (4) tambahan unit B1 dan B2 (rapat, dokumentasi teknis), serta soal tes penempatan sampai B2.
 
 ## Masalah yang diketahui
 - Peringatan validator: unit u3 punya 72 persen jawaban benar di indeks 0 pada konten (tidak berpengaruh di aplikasi karena opsi diacak saat tampil). Rapikan saat konten diperiksa manusia.

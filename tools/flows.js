@@ -400,8 +400,8 @@ flows.realContent = async (p) => {
   }
   const st = await p.eval('Dojo.store.state');
   const done = Object.keys(st.progress).map((k) => k + ':' + st.progress[k].sessionsDone.length).join(',');
-  if (done !== 'u1:5,u2:5,u3:5') throw new Error('sesi tercatat: ' + done);
-  if (Object.keys(st.cards).length !== 42) throw new Error('kartu dikenalkan: ' + Object.keys(st.cards).length);
+  if (done !== 'u1:5,u2:5,u3:5,u4:5,u5:5') throw new Error('sesi tercatat: ' + done);
+  if (Object.keys(st.cards).length !== 70) throw new Error('kartu dikenalkan: ' + Object.keys(st.cards).length);
   for (const r of ['home', 'progress', 'cards', 'unit/u2']) {
     await p.eval('location.hash = "#/' + r + '"');
     await sleep(100);

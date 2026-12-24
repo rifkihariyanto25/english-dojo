@@ -2,7 +2,7 @@
 
 A static web app for learning workplace English (IT developer) from A1 towards B1 and B2: a placement test, four-strand sessions, Leitner cards, listening with TTS, writing, shadowing, interview simulation, and progress based on CEFR can-do statements. No account, no server, no tracking. Data is stored in the browser (localStorage `english.v1`).
 
-> **Important:** the placement test and Units 1 to 3 are **drafts** written without review by a human teacher. Check the naturalness of the language, the difficulty level, and the answer keys before using them widely. Every unit is marked `draft: true`, and the app displays a draft notice.
+> **Important:** the placement test and Units 1 to 5 are **drafts** written without review by a human teacher. Check the naturalness of the language, the difficulty level, and the answer keys before using them widely. Every unit is marked `draft: true`, and the app displays a draft notice.
 
 ## How to open
 
@@ -29,7 +29,7 @@ js/leitner.js         3-box Leitner cards (1, 3, 7 days)
 js/ui.js              components: multiple choice, fill-in, audio player, locked transcript
 js/steps/*.js         session step types
 js/views/*.js         screens: home, placement test, session, cards, assessment, progress, settings, privacy, about
-content/*.js          content: placement.js, unit1.js, unit2.js, unit3.js
+content/*.js          content: placement.js, unit1.js to unit5.js
 tools/                test tools (Node 22 and headless Chrome, no npm packages)
 DESIGN.md             principles, screen flow, data schema
 DECISIONS.md          key decisions and their reasons
@@ -38,10 +38,10 @@ STATUS.md             stage status, test results, known issues
 
 ## How to add a unit
 
-1. Copy `content/unit3.js` to, for example, `content/unit4.js`, then change the `id` (unique, for example `u4`), `order`, `level`, and contents.
+1. Copy `content/unit5.js` to, for example, `content/unit6.js`, then change the `id` (unique, for example `u6`), `order`, `level`, and contents.
 2. Add the following line to `index.html`, in the content section (after `js/content.js` and before `js/tts.js`):
    ```html
-   <script src="content/unit4.js"></script>
+   <script src="content/unit6.js"></script>
    ```
 3. Run `node tools/validate-content.js` and fix every GALAT (error).
 4. Open the app. The unit appears on the level map according to its `level`.
@@ -168,7 +168,7 @@ The test tools use Node 22 and Chrome (`/usr/bin/google-chrome`, changeable thro
 - Audio quality depends on the TTS voices on the device. Automatic speech recognition is only a rough guide and is off by default.
 - Practice with people (colleagues, teachers, mock interviews) is still necessary.
 - The English mode so far translates only the menus, buttons, and main labels.
-- B1 and B2 units do not exist yet; the Progress page only shows their goals.
+- B1 and B2 have one unit each (Unit 4 and Unit 5). The placement test only measures up to B1.
 
 ## License
 

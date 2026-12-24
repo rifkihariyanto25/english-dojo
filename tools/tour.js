@@ -30,7 +30,7 @@ fs.mkdirSync(out, { recursive: true });
     })()`);
     r.forEach((x) => issues.push(name + ': ' + x));
   }
-  for (const u of ['u1', 'u2', 'u3']) {
+  for (const u of ['u1', 'u2', 'u3', 'u4', 'u5']) {
     for (let s = 1; s <= 5; s++) {
       await p.eval('location.hash = "#/session/' + u + '/' + s + '"');
       await sleep(120);
