@@ -1,171 +1,171 @@
 # English Dojo
 
-Web app statis untuk belajar bahasa Inggris kerja (developer IT) dari A1 menuju B1 dan B2: tes penempatan, sesi empat untai, kartu Leitner, mendengar dengan TTS, menulis, shadowing, simulasi wawancara, dan kemajuan berbasis can-do CEFR. Tanpa akun, tanpa server, tanpa pelacakan. Data tersimpan di browser (localStorage `english.v1`).
+A static web app for learning workplace English (IT developer) from A1 towards B1 and B2: a placement test, four-strand sessions, Leitner cards, listening with TTS, writing, shadowing, interview simulation, and progress based on CEFR can-do statements. No account, no server, no tracking. Data is stored in the browser (localStorage `english.v1`).
 
-> **Penting:** isi tes penempatan dan Unit 1 sampai 3 adalah **draf** yang ditulis tanpa pemeriksaan pengajar manusia. Periksa kewajaran bahasa, tingkat kesulitan, dan kunci jawaban sebelum dipakai luas. Setiap unit diberi tanda `draft: true`, dan aplikasi menampilkan catatan draf.
+> **Important:** the placement test and Units 1 to 3 are **drafts** written without review by a human teacher. Check the naturalness of the language, the difficulty level, and the answer keys before using them widely. Every unit is marked `draft: true`, and the app displays a draft notice.
 
-## Cara membuka
+## How to open
 
-1. **Langsung dari berkas:** buka `index.html` dengan dobel klik (alamat `file://`). Semua fitur jalan, termasuk TTS. Di Chrome dan Edge, mikrofon juga bisa dipakai dari `file://`; di browser lain mungkin tidak.
-2. **Live Server (VS Code) atau server lokal lain:** klik kanan `index.html` lalu *Open with Live Server*, atau jalankan `python3 -m http.server 5500` di folder ini lalu buka `http://127.0.0.1:5500/`. Mikrofon dan pengenalan suara membutuhkan `localhost` atau `https`.
-3. **Publikasi:** unggah seluruh folder ke hosting statis mana pun (misalnya GitHub Pages). Tidak perlu build.
+1. **Directly from the file:** open `index.html` with a double click (`file://` address). All features work, including TTS. In Chrome and Edge the microphone also works from `file://`; in other browsers it may not.
+2. **Live Server (VS Code) or another local server:** right-click `index.html` and choose *Open with Live Server*, or run `python3 -m http.server 5500` in this folder and open `http://127.0.0.1:5500/`. The microphone and speech recognition require `localhost` or `https`.
+3. **Publishing:** upload the whole folder to any static hosting (for example GitHub Pages). No build is needed.
 
-Data tersimpan **per alamat (origin)**. `file://`, `http://127.0.0.1:5500`, dan alamat hosting memakai penyimpanan berbeda. Buka selalu dengan cara yang sama, atau pindahkan data lewat Pengaturan, Ekspor, lalu Impor.
+Data is stored **per address (origin)**. `file://`, `http://127.0.0.1:5500`, and a hosted address use separate storage. Always open the app the same way, or move your data through Settings, Export, then Import.
 
-## Alur pemain baru
+## New player flow
 
-Beranda pemain baru (belum ada hasil tes, belum melewati tes, belum ada sesi selesai) menampilkan kartu "Mulai dengan tes penempatan" dengan tombol "Mulai tes" dan "Lewati, mulai dari Unit 1". Setelah tes selesai atau dilewati, kartu berganti menjadi "Langkah berikutnya". Tes bisa diulang dari halaman Kemajuan atau Pengaturan; hasil lama diganti hanya bila tes baru diselesaikan.
+The home page for a new player (no test result, test not skipped, no completed session) shows a "Start with the placement test" card with the buttons "Start the test" and "Skip, start from Unit 1". After the test is completed or skipped, the card changes to "Next step". The test can be retaken from the Progress or Settings page; the old result is replaced only when the new test is completed.
 
-## Struktur
+## Structure
 
 ```
-index.html            satu halaman, semua skrip dimuat dengan <script> biasa (bukan module, bukan fetch)
-css/style.css         gaya (tema terang, kontras AA, target sentuh 44px+)
-js/core.js            namespace Dojo, utilitas, teks antarmuka (i18n)
-js/storage.js         localStorage "english.v1" dengan try/catch, ekspor/impor
-js/content.js         registri konten (addUnit, setPlacement)
-js/tts.js, speech.js  suara sintetis, mikrofon (rekaman hanya di memori), pengenalan suara opsional
-js/leitner.js         kartu Leitner 3 kotak (1, 3, 7 hari)
-js/ui.js              komponen: pilihan ganda, isian, pemutar audio, transkrip terkunci
-js/steps/*.js         jenis langkah sesi
-js/views/*.js         layar: beranda, tes penempatan, sesi, kartu, penilaian, kemajuan, pengaturan, privasi, tentang
-content/*.js          konten: placement.js, unit1.js, unit2.js, unit3.js
-tools/                alat uji (Node 22 dan Chrome headless, tanpa paket npm)
-DESIGN.md             prinsip, alur layar, skema data
-DECISIONS.md          keputusan penting dan alasannya
-STATUS.md             status tahap, hasil uji, masalah yang diketahui
+index.html            single page, all scripts loaded with plain <script> tags (no modules, no fetch)
+css/style.css         styles (light theme, AA contrast, 44px+ touch targets)
+js/core.js            Dojo namespace, utilities, interface text (i18n)
+js/storage.js         localStorage "english.v1" with try/catch, export/import
+js/content.js         content registry (addUnit, setPlacement)
+js/tts.js, speech.js  synthetic voice, microphone (recordings in memory only), optional speech recognition
+js/leitner.js         3-box Leitner cards (1, 3, 7 days)
+js/ui.js              components: multiple choice, fill-in, audio player, locked transcript
+js/steps/*.js         session step types
+js/views/*.js         screens: home, placement test, session, cards, assessment, progress, settings, privacy, about
+content/*.js          content: placement.js, unit1.js, unit2.js, unit3.js
+tools/                test tools (Node 22 and headless Chrome, no npm packages)
+DESIGN.md             principles, screen flow, data schema
+DECISIONS.md          key decisions and their reasons
+STATUS.md             stage status, test results, known issues
 ```
 
-## Cara menambah unit
+## How to add a unit
 
-1. Salin `content/unit3.js` menjadi misalnya `content/unit4.js`, lalu ganti `id` (unik, misalnya `u4`), `order`, `level`, dan isinya.
-2. Tambahkan baris berikut di `index.html`, di bagian konten (setelah `js/content.js` dan sebelum `js/tts.js`):
+1. Copy `content/unit3.js` to, for example, `content/unit4.js`, then change the `id` (unique, for example `u4`), `order`, `level`, and contents.
+2. Add the following line to `index.html`, in the content section (after `js/content.js` and before `js/tts.js`):
    ```html
    <script src="content/unit4.js"></script>
    ```
-3. Jalankan `node tools/validate-content.js` dan perbaiki semua GALAT.
-4. Buka aplikasi. Unit muncul di peta level sesuai `level`.
+3. Run `node tools/validate-content.js` and fix every GALAT (error).
+4. Open the app. The unit appears on the level map according to its `level`.
 
-## Skema konten
+## Content schema
 
-### Tes penempatan (`Dojo.content.setPlacement`)
+### Placement test (`Dojo.content.setPlacement`)
 
 ```js
 Dojo.content.setPlacement({
   questions: [
     { id: 'p01', level: 'A1',            // 'A1' | 'A2' | 'B1'
-      skill: 'grammar',                  // 'reading' (wajib passage) | 'grammar' | 'listening' (wajib audio)
-      passage: '...', audio: '...',      // opsional sesuai skill; audio dibacakan TTS
+      skill: 'grammar',                  // 'reading' (requires passage) | 'grammar' | 'listening' (requires audio)
+      passage: '...', audio: '...',      // optional, depends on skill; audio is read aloud by TTS
       q: 'My name ___ Dina.', options: ['is', 'am', 'are'], answer: 0,
-      explain: 'Penjelasan singkat dalam bahasa Indonesia.' }
+      explain: 'Short explanation in Indonesian.' }
   ]
 });
 ```
-Level hasil = level tertinggi dengan ketepatan minimal 70 persen, asalkan semua level di bawahnya juga lulus.
+Resulting level = the highest level with at least 70 percent accuracy, provided every level below it is also passed.
 
 ### Unit (`Dojo.content.addUnit`)
 
 ```js
 Dojo.content.addUnit({
   id: 'u4', order: 4, level: 'A2', draft: true,
-  title: { id: 'Judul Indonesia', en: 'English title' },
-  scenario: { id: 'Situasi kerja', en: '...' },
+  title: { id: 'Indonesian title', en: 'English title' },
+  scenario: { id: 'Work situation in Indonesian', en: '...' },
   cando: [ { id: 'u4-cd-s', skill: 'speaking', text: { id: 'Saya bisa ...', en: 'I can ...' } } ], // skill: reading|listening|writing|speaking
-  cards: [  // 12 sampai 15
-    { id: 'u4-01', en: 'chunk', meaning: 'arti Indonesia', example: 'Kalimat contoh.',
-      cloze: { text: 'Kalimat dengan ___.', answer: 'kata' /* atau ['a', 'b'] */, hint: 'opsional' } }
+  cards: [  // 12 to 15
+    { id: 'u4-01', en: 'chunk', meaning: 'Indonesian meaning', example: 'Example sentence.',
+      cloze: { text: 'Sentence with ___.', answer: 'word' /* or ['a', 'b'] */, hint: 'optional' } }
   ],
   writing:   { id, task, situation, minWords, maxWords, frame: [], phrases: [], rubric: [{ text }], model, modelNotes },
-  shadowing: { title, lines: ['kalimat 1', ...], tips },
+  shadowing: { title, lines: ['sentence 1', ...], tips },
   interview: { question, prepSeconds, answerSeconds, structure: [], phrases: [], rubric: [{ text }], model, modelNotes },
-  sessions: [ /* tepat 5 */ { title, goal, minutes, steps: [ /* lihat jenis langkah */ ] } ],
-  assessment: { questions: [ /* minimal 10; pilihan ganda atau { kind: 'type', prompt, answer, hint, explain }; field skill */ ] }
+  sessions: [ /* exactly 5 */ { title, goal, minutes, steps: [ /* see step types */ ] } ],
+  assessment: { questions: [ /* at least 10; multiple choice or { kind: 'type', prompt, answer, hint, explain }; skill field */ ] }
 });
 ```
 
-Teks `{ id, en }` boleh diganti string biasa. Gunakan kutip lurus (`'` dan `"`) dan jangan memakai em dash atau en dash; validator menolaknya.
+A `{ id, en }` text can be replaced with a plain string. Use straight quotes (`'` and `"`) and do not use em dashes or en dashes; the validator rejects them.
 
-### Jenis langkah sesi
+### Session step types
 
-Setiap langkah punya `type`, `strand` (`input`, `focus`, `output`, `fluency`, harus berurutan dalam satu sesi dan keempatnya ada), serta opsional `title`, `intro`, `summary`.
+Every step has a `type` and a `strand` (`input`, `focus`, `output`, `fluency`, which must appear in order within a session, with all four present), plus optional `title`, `intro`, and `summary`.
 
-| type | Field | Keterangan |
+| type | Fields | Description |
 |---|---|---|
-| `read` | `text`, `glossary[{en,id}]`, `questions[]` | Teks bacaan; paragraf dipisah baris kosong |
-| `listen` | `text` atau `lines[{who,text}]`, `questions[]`, `sourceUrl?` | Audio TTS, transkrip terbuka setelah semua soal dijawab; `sourceUrl` untuk tautan audio asli opsional |
-| `dictation` | `items[{text}]` | Dikte per kalimat, dinilai per kata |
-| `gap` | `text` dengan `{{jawaban}}` atau `{{a\|b}}` | Isi rumpang sambil mendengar |
-| `vocab` | `cards[id]` | Kenalkan kartu baru lalu kuis (arti, lalu isian) |
-| `review` | `max?` | Ulang kartu jatuh tempo (dinilai Leitner) |
-| `focus` | `note`, `examples[{en,id}]`, `exercises[]` | Latihan: `{kind:'mcq'}`, `{kind:'order', words, answer}`, `{kind:'type', prompt, answer, hint}` |
-| `write` | `ref: 'writing'`, `revise?` | Tugas menulis unit; `revise: true` memuat draf sebelumnya |
-| `shadow` | `ref: 'shadowing'` | Empat tahap: dengar, tirukan dengan teks, tanpa teks, rekam dan bandingkan |
-| `interview` | `ref: 'interview'` | Pertanyaan dibacakan, waktu bersiap dan menjawab, rubrik, model |
-| `speak` | `task, question, prepSeconds, answerSeconds, structure, phrases, rubric, model` | Tugas bicara bebas |
-| `talk432` | `topic`, `prompts[]`, `times?` | Bicara tiga kali dengan waktu menyusut (bawaan 2/1,5/1 menit atau 4/3/2 di Pengaturan) |
-| `speedread` | `text`, `questions[]` | Baca cepat teks mudah, hitung kata per menit |
+| `read` | `text`, `glossary[{en,id}]`, `questions[]` | Reading text; paragraphs separated by blank lines |
+| `listen` | `text` or `lines[{who,text}]`, `questions[]`, `sourceUrl?` | TTS audio, the transcript opens after all questions are answered; `sourceUrl` is for an optional link to original audio |
+| `dictation` | `items[{text}]` | Sentence-by-sentence dictation, scored per word |
+| `gap` | `text` with `{{answer}}` or `{{a\|b}}` | Fill in the gaps while listening |
+| `vocab` | `cards[id]` | Introduces new cards, then a quiz (meaning, then fill-in) |
+| `review` | `max?` | Reviews due cards (graded with Leitner) |
+| `focus` | `note`, `examples[{en,id}]`, `exercises[]` | Exercises: `{kind:'mcq'}`, `{kind:'order', words, answer}`, `{kind:'type', prompt, answer, hint}` |
+| `write` | `ref: 'writing'`, `revise?` | The unit's writing task; `revise: true` loads the previous draft |
+| `shadow` | `ref: 'shadowing'` | Four stages: listen, repeat with text, repeat without text, record and compare |
+| `interview` | `ref: 'interview'` | The question is read aloud, preparation and answer time, rubric, model |
+| `speak` | `task, question, prepSeconds, answerSeconds, structure, phrases, rubric, model` | Free speaking task |
+| `talk432` | `topic`, `prompts[]`, `times?` | Speak three times with shrinking time (default 2/1.5/1 minutes, or 4/3/2 in Settings) |
+| `speedread` | `text`, `questions[]` | Speed reading of easy text, counts words per minute |
 
-Soal pilihan ganda: `{ q, options: [...], answer: <indeks dari 0>, explain: 'bahasa Indonesia' }`. Setiap soal harus punya satu jawaban benar yang tidak ambigu. Urutan opsi diacak oleh aplikasi saat tampil (stabil per soal per percobaan), jadi tulis `answer` sesuai urutan di konten; `noShuffle: true` pada soal mematikan pengacakan. Validator memberi PERINGATAN bila lebih dari 60 persen jawaban benar dalam satu unit atau tes berada di indeks yang sama.
+Multiple-choice question: `{ q, options: [...], answer: <index from 0>, explain: 'in Indonesian' }`. Every question must have one unambiguous correct answer. The app shuffles the options when displaying them (stable per question per attempt), so write `answer` according to the order in the content; `noShuffle: true` on a question turns shuffling off. The validator gives a PERINGATAN (warning) if more than 60 percent of the correct answers in a unit or test are at the same index.
 
-Isian cloze kartu: bila ada lebih dari satu kata yang wajar, tulis semuanya di `answer` (array). Bila kalimat bisa diisi kata lain yang juga benar, beri `hint` berawalan `Arti:` (misalnya `'Arti: tinggal'`) supaya hanya satu jawaban yang masuk akal.
+Card cloze: if more than one word is reasonable, list them all in `answer` (array). If the sentence could also be completed with another correct word, provide a `hint` starting with `Arti:` (meaning), for example `'Arti: tinggal'`, so that only one answer makes sense.
 
-## PWA: pasang di HP dan pakai offline
+## PWA: install on a phone and use offline
 
-English Dojo bisa dipasang dari Chrome dan jalan tanpa internet. Mode `file://` tetap berjalan seperti biasa: service worker dan manifest tidak aktif di sana, dan Console tidak mencatat galat.
+English Dojo can be installed from Chrome and runs without internet. `file://` mode still works as usual: the service worker and manifest are not active there, and the Console reports no errors.
 
-Berkas PWA: `manifest.json`, `service-worker.js`, `js/pwa.js` (pendaftaran dan pesan versi baru), `icons/` (192, 512, maskable). Service worker hanya didaftarkan di `https:` atau `localhost`/`127.0.0.1`. Strategi cache-first untuk daftar aset yang eksplisit; navigasi tanpa jaringan jatuh ke `index.html`; rute hash tidak terganggu.
+PWA files: `manifest.json`, `service-worker.js`, `js/pwa.js` (registration and new version message), `icons/` (192, 512, maskable). The service worker is only registered on `https:` or `localhost`/`127.0.0.1`. It uses a cache-first strategy for an explicit asset list; navigation without a network falls back to `index.html`; hash routes are unaffected.
 
-### Mencoba di komputer
+### Trying it on a computer
 ```
 python3 -m http.server 5500 --bind 127.0.0.1
 ```
-Buka `http://127.0.0.1:5500/index.html`, tunggu sebentar, lalu matikan server dan muat ulang: aplikasi tetap terbuka. Uji otomatis: `node tools/pwa-test.js`.
+Open `http://127.0.0.1:5500/index.html`, wait a moment, then stop the server and reload: the app still opens. Automated test: `node tools/pwa-test.js`.
 
-### Wajib: naikkan versi cache setiap konten atau aset berubah
-Cache lama tetap dipakai sampai nama cache berubah, jadi perubahan pada `content/*.js`, `js/*`, `css/*`, `index.html`, atau ikon tidak akan sampai ke pemain tanpa langkah ini:
+### Required: bump the cache version whenever content or assets change
+The old cache stays in use until the cache name changes, so changes to `content/*.js`, `js/*`, `css/*`, `index.html`, or icons will not reach players without this step:
 ```
-node tools/bump-cache.js     # hitung hash aset, naikkan CACHE_VERSION (english-dojo-v1 menjadi v2, dst.)
-node tools/dash-test.js           # dashboard di 360/768/1024/1440 px, terang dan gelap, isi dan kosong, pengaturan kenyamanan
-node tools/check-pwa.js      # gagal bila aset berubah tetapi versi belum dinaikkan
+node tools/bump-cache.js     # compute the asset hash, bump CACHE_VERSION (english-dojo-v1 becomes v2, etc.)
+node tools/dash-test.js           # dashboard at 360/768/1024/1440 px, light and dark, filled and empty, comfort settings
+node tools/check-pwa.js      # fails if assets changed but the version was not bumped
 ```
-Menambah berkas baru: daftarkan di `ASSETS` pada `service-worker.js` (validator memberi tahu bila ada yang lupa), lalu jalankan `bump-cache.js`. Pemain yang sudah memasang melihat pesan "Versi baru tersedia. Muat ulang"; halaman tidak dimuat ulang sendiri.
+Adding a new file: register it in `ASSETS` in `service-worker.js` (the validator reports any that were missed), then run `bump-cache.js`. Players who have installed the app see a new version message ("Versi baru tersedia. Muat ulang"); the page does not reload by itself.
 
-### Deploy manual ke hosting statis
-Tidak ada langkah build. Seret seluruh folder proyek (isi folder ini, dengan `index.html` di akar) ke Netlify Drop, atau unggah ke hosting statis berbasis https mana pun. Jangan menyertakan folder `tools/` bila tidak perlu (aplikasi tidak memakainya). Setelah deploy, buka alamat https di Chrome HP lalu pasang lewat menu tiga titik, "Instal aplikasi". Tiap alamat punya data belajar sendiri; pindah alamat atau perangkat membutuhkan Ekspor dan Impor di Pengaturan.
+### Manual deploy to static hosting
+There is no build step. Drag the whole project folder (the contents of this folder, with `index.html` at the root) to Netlify Drop, or upload it to any https static hosting. Leave out the `tools/` folder if you do not need it (the app does not use it). After deploying, open the https address in Chrome on a phone and install it through the three-dot menu, "Install app". Each address has its own learning data; moving to another address or device requires Export and Import in Settings.
 
-### Ikon
-`node tools/make-icons.js` membuat ulang ikon PNG tanpa paket (warna utama #0e5a64). Ikon maskable memakai area aman 80 persen.
+### Icons
+`node tools/make-icons.js` regenerates the PNG icons without packages (main color #0e5a64). The maskable icon uses an 80 percent safe area.
 
-### Uji di HP asli
-Suara TTS, pengenalan ucapan, mikrofon, dan tampilan ikon maskable bergantung pada perangkat dan tidak bisa diuji di sini. Coba di HP sungguhan: audio berbunyi setelah ketukan pertama, izin mikrofon, mode offline (mode pesawat), dan ikon di layar utama.
+### Testing on a real phone
+TTS voices, speech recognition, the microphone, and the look of the maskable icon depend on the device and cannot be tested here. Try them on a real phone: audio plays after the first tap, microphone permission, offline mode (airplane mode), and the home screen icon.
 
-## Dashboard dan tampilan
+## Dashboard and appearance
 
-Beranda adalah dashboard terang yang lembut: sapaan dan tanggal, kotak hero dengan tombol "Lanjut belajar" dan cincin target harian, kartu statistik (hari beruntun, kartu jatuh tempo, menit hari ini, level CEFR), pintasan "Mulai dari sini", ulasan jatuh tempo, sesi berikutnya dengan progres unit, grafik area 14 hari, batang mingguan, donat empat untai, heatmap 12 minggu, dan peta level. Grafik hanya tampil bila datanya ada; pemain baru melihat ajakan memulai. Semua grafik dibuat sendiri dengan SVG dan CSS (`js/charts.js`) dan punya padanan teks untuk pembaca layar.
+The home page is a soft, light dashboard: greeting and date, a hero box with a "Continue learning" button and a daily goal ring, statistic cards (streak days, due cards, minutes today, CEFR level), "Start here" shortcuts, due reviews, the next session with unit progress, a 14-day area chart, weekly bars, a four-strand donut, a 12-week heatmap, and a level map. Charts appear only when there is data; new players see an invitation to start. All charts are custom made with SVG and CSS (`js/charts.js`) and have text equivalents for screen readers.
 
-- HP (di bawah 640 px): satu kolom dan tab bawah. Tablet (640 sampai 1024 px): dua kolom. Desktop (di atas 1024 px): sidebar kiri yang bisa dilipat, header sapaan dan tanggal, bento grid 12 kolom (maksimum 1400 px).
-- Tema terang adalah bawaan. Tema gelap, ukuran teks, kepadatan, gerak, dan target harian ada di Pengaturan, bagian "Tampilan dan kenyamanan". Semuanya disimpan di kunci terpisah `english.ui.v1` (tidak ikut berkas Ekspor, `english.v1` tidak disentuh). Bawaan gerak mengikuti pengaturan sistem.
-- Sistem desain ada di bagian atas `css/style.css` (variabel warna terang dan gelap, bentuk, jarak, bayangan). Warna baru wajib lolos `node tools/contrast.js` di kedua tema.
-- Tangkapan layar: `node tools/shots.js docs/screens/after` (data contoh dibuat oleh skrip itu, bukan data pribadi). Sebelum dan sesudah ada di `docs/screens/before` dan `docs/screens/after`.
-- Berkas baru berarti harus didaftarkan di `ASSETS` pada `service-worker.js`, lalu jalankan `node tools/bump-cache.js`.
+- Phone (below 640 px): one column and a bottom tab bar. Tablet (640 to 1024 px): two columns. Desktop (above 1024 px): a collapsible left sidebar, a greeting and date header, and a 12-column bento grid (maximum 1400 px).
+- The light theme is the default. Dark theme, text size, density, motion, and the daily goal are in Settings, under the display and comfort section ("Tampilan dan kenyamanan"). They are all stored under a separate key, `english.ui.v1` (not included in the Export file, and `english.v1` is not touched). The motion default follows the system setting.
+- The design system is at the top of `css/style.css` (light and dark color variables, shapes, spacing, shadows). New colors must pass `node tools/contrast.js` in both themes.
+- Screenshots: `node tools/shots.js docs/screens/after` (sample data is created by the script, not personal data). Before and after images are in `docs/screens/before` and `docs/screens/after`.
+- Any new file must be registered in `ASSETS` in `service-worker.js`, followed by `node tools/bump-cache.js`.
 
-## Pengujian
+## Testing
 
 ```
-node tools/unit-tests.js          # logika murni (Leitner, streak, penyimpanan, skor penempatan)
-node tools/validate-content.js    # skema konten
-node tools/flows.js [url] [nama...] # 18 alur di Chrome headless (default file://), boleh pilih nama alur
-node tools/smoke.js [url] [lebar] # semua rute, galat konsol, scroll horizontal
-node tools/tour.js "" 360         # tangkapan layar tiap jenis langkah dan cek target sentuh
-node tools/contrast.js            # kontras WCAG warna utama
-node tools/check-pwa.js           # manifest, ikon, daftar aset service worker, kesegaran versi cache
-node tools/pwa-test.js            # SW di localhost, offline setelah server mati, pesan versi baru, file:// tanpa galat
+node tools/unit-tests.js          # pure logic (Leitner, streak, storage, placement score)
+node tools/validate-content.js    # content schema
+node tools/flows.js [url] [name...] # 18 flows in headless Chrome (default file://), flow names can be selected
+node tools/smoke.js [url] [width] # all routes, console errors, horizontal scroll
+node tools/tour.js "" 360         # screenshots of every step type and touch target check
+node tools/contrast.js            # WCAG contrast of the main colors
+node tools/check-pwa.js           # manifest, icons, service worker asset list, cache version freshness
+node tools/pwa-test.js            # SW on localhost, offline after the server stops, new version message, file:// without errors
 ```
-Alat uji memakai Node 22 dan Chrome (`/usr/bin/google-chrome`, ubah lewat variabel `CHROME`). Tidak ada paket npm.
+The test tools use Node 22 and Chrome (`/usr/bin/google-chrome`, changeable through the `CHROME` variable). There are no npm packages.
 
-## Batasan
+## Limitations
 
-- Kualitas audio bergantung pada suara TTS di perangkat. Pengenalan suara otomatis hanya petunjuk kasar dan mati secara bawaan.
-- Latihan dengan manusia (rekan, guru, wawancara simulasi) tetap diperlukan.
-- Mode bahasa Inggris baru menerjemahkan menu, tombol, dan label utama.
-- Unit B1 dan B2 belum ada; halaman Kemajuan hanya menampilkan sasarannya.
+- Audio quality depends on the TTS voices on the device. Automatic speech recognition is only a rough guide and is off by default.
+- Practice with people (colleagues, teachers, mock interviews) is still necessary.
+- The English mode so far translates only the menus, buttons, and main labels.
+- B1 and B2 units do not exist yet; the Progress page only shows their goals.
