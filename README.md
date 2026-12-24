@@ -169,3 +169,7 @@ The test tools use Node 22 and Chrome (`/usr/bin/google-chrome`, changeable thro
 - Practice with people (colleagues, teachers, mock interviews) is still necessary.
 - The English mode so far translates only the menus, buttons, and main labels.
 - B1 and B2 units do not exist yet; the Progress page only shows their goals.
+
+## License
+
+[MIT License](LICENSE). Copyright (c) 2026 Rifki Aditya Hariyanto. Keep this copyright notice when you copy or reuse the code.
